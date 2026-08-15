@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -11,10 +12,13 @@
 
     <title>qiquiz</title>
 
+<link rel="icon" type="image/png" href="assets/logo.png">
+
     <link
         rel="stylesheet"
         href="css/style.css"
     >
+
 </head>
 
 <body>
@@ -23,6 +27,7 @@
     <div class="marca-agua">
         Criado por: Marcos Alexandre
     </div>
+
 
     <!-- Formas decorativas -->
 
@@ -164,6 +169,14 @@
                     🛒 LOJA
                 </button>
 
+
+                <button
+                    class="reset-button"
+                    onclick="confirmarReinicioProgresso()"
+                >
+                    🔄 REINICIAR PROGRESSO
+                </button>
+
             </div>
 
         </section>
@@ -178,6 +191,16 @@
             id="quiz"
             class="screen hidden"
         >
+
+            <!-- BOTÃO VOLTAR AO MENU -->
+
+            <button
+                class="voltar-menu-jogo"
+                onclick="voltarMenuDuranteJogo()"
+            >
+                ⬅ Voltar ao menu
+            </button>
+
 
             <div class="quiz-card">
 
@@ -460,17 +483,68 @@
                 </p>
 
 
-                <p>
-                    Ao voltar para o menu,
-                    você receberá 3 vidas novamente.
+                <p class="gameover-phase">
+
+                    Você estava na
+
+                    <strong>
+                        fase
+                        <span id="fase-game-over">
+                            1
+                        </span>
+                    </strong>
+
+                    — pergunta
+
+                    <strong>
+                        <span id="pergunta-game-over">
+                            1
+                        </span>
+                    </strong>.
+
+                </p>
+
+
+                <p class="retry-info">
+
+                    Continue exatamente de onde morreu
+                    pagando
+
+                    <strong>
+                        💸 25
+                    </strong>.
+
+                </p>
+
+
+                <p
+                    id="game-over-moedas"
+                    class="gameover-moedas"
+                >
+                    Você tem 50 💸
                 </p>
 
 
                 <button
-                    class="main-button"
+                    id="botao-tentar-novamente"
+                    class="retry-button"
+                    onclick="tentarNovamente()"
+                >
+
+                    ❤️ TENTAR NOVAMENTE
+
+                    <span>
+                        💸 25
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="secondary-button"
                     onclick="voltarMenu()"
                 >
-                    ❤️ VOLTAR AO MENU
+                    🏠 VOLTAR AO MENU
                 </button>
 
             </div>

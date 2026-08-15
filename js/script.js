@@ -24,30 +24,100 @@ const TOTAL_FASES = 25;
 
 
 // ==========================================
+// LOCAL STORAGE
+// ==========================================
+
+const CHAVE_VIDAS =
+    "qiquiz_vidas";
+
+const CHAVE_MOEDAS =
+    "qiquiz_moedas";
+
+const CHAVE_FASE =
+    "qiquiz_fase";
+
+const CHAVE_PERGUNTA =
+    "qiquiz_pergunta";
+
+const CHAVE_ORDEM_PERGUNTAS =
+    "qiquiz_ordem_perguntas";
+
+
+// ==========================================
+// CARREGAR NÚMERO
+// ==========================================
+
+function carregarNumero(
+    chave,
+    valorPadrao
+) {
+
+    const valorSalvo =
+        localStorage.getItem(chave);
+
+
+    if (
+        valorSalvo === null
+    ) {
+
+        return valorPadrao;
+
+    }
+
+
+    const numero =
+        Number(valorSalvo);
+
+
+    if (
+        !Number.isFinite(numero)
+    ) {
+
+        return valorPadrao;
+
+    }
+
+
+    return numero;
+
+}
+
+
+// ==========================================
 // VARIÁVEIS
 // ==========================================
 
-let vidas = carregarNumero(
-    "qiquiz_vidas",
-    VIDAS_INICIAIS
-);
+let vidas =
+    carregarNumero(
+        CHAVE_VIDAS,
+        VIDAS_INICIAIS
+    );
 
-let moedas = carregarNumero(
-    "qiquiz_moedas",
-    MOEDAS_INICIAIS
-);
 
-let fase = carregarNumero(
-    "qiquiz_fase",
-    1
-);
+let moedas =
+    carregarNumero(
+        CHAVE_MOEDAS,
+        MOEDAS_INICIAIS
+    );
+
+
+let fase =
+    carregarNumero(
+        CHAVE_FASE,
+        1
+    );
+
+
+let perguntaAtual =
+    carregarNumero(
+        CHAVE_PERGUNTA,
+        0
+    );
 
 
 let perguntasEmbaralhadas = [];
 
 let perguntasDaFase = [];
-
-let perguntaAtual = 0;
 
 
 // ==========================================
@@ -61,6 +131,636 @@ let tempoTotal = 0;
 let intervaloTempo = null;
 
 let tempoEsgotado = false;
+
+
+// ==========================================
+// ÁUDIO
+// ==========================================
+
+let audioContext = null;
+
+
+function obterAudio() {
+
+    if (!audioContext) {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+
+        if (!AudioContext) {
+
+            return null;
+
+        }
+
+
+        audioContext =
+            new AudioContext();
+
+    }
+
+
+    if (
+        audioContext.state ===
+        "suspended"
+    ) {
+
+        audioContext.resume();
+
+    }
+
+
+    return audioContext;
+
+}
+
+
+// ==========================================
+// TOCAR SOM
+// ==========================================
+
+function tocarSom(
+    frequencia,
+    duracao = 0.08,
+    tipo = "sine",
+    volume = 0.08
+) {
+
+    const audio =
+        obterAudio();
+
+
+    if (!audio) {
+
+        return;
+
+    }
+
+
+    const oscilador =
+        audio.createOscillator();
+
+
+    const ganho =
+        audio.createGain();
+
+
+    oscilador.type =
+        tipo;
+
+
+    oscilador.frequency.value =
+        frequencia;
+
+
+    ganho.gain.setValueAtTime(
+        volume,
+        audio.currentTime
+    );
+
+
+    ganho.gain.exponentialRampToValueAtTime(
+        0.001,
+        audio.currentTime + duracao
+    );
+
+
+    oscilador.connect(
+        ganho
+    );
+
+
+    ganho.connect(
+        audio.destination
+    );
+
+
+    oscilador.start();
+
+
+    oscilador.stop(
+        audio.currentTime +
+        duracao
+    );
+
+}
+
+
+// ==========================================
+// SONS
+// ==========================================
+
+function somClique() {
+
+    tocarSom(
+        500,
+        .07,
+        "sine",
+        .065
+    );
+
+}
+
+
+function somAcerto() {
+
+    tocarSom(
+        650,
+        .08,
+        "sine",
+        .085
+    );
+
+
+    setTimeout(
+        () => {
+
+            tocarSom(
+                850,
+                .12,
+                "sine",
+                .085
+            );
+
+        },
+        70
+    );
+
+}
+
+
+function somErro() {
+
+    tocarSom(
+        180,
+        .18,
+        "sawtooth",
+        .07
+    );
+
+}
+
+
+function somCompra() {
+
+    tocarSom(
+        500,
+        .08,
+        "sine",
+        .075
+    );
+
+
+    setTimeout(
+        () => {
+
+            tocarSom(
+                750,
+                .12,
+                "sine",
+                .075
+            );
+
+        },
+        80
+    );
+
+}
+
+
+function somTempoEsgotado() {
+
+    tocarSom(
+        300,
+        .12,
+        "sawtooth",
+        .085
+    );
+
+
+    setTimeout(
+        () => {
+
+            tocarSom(
+                180,
+                .25,
+                "sawtooth",
+                .075
+            );
+
+        },
+        120
+    );
+
+}
+
+
+// ==========================================
+// SOM DA VITÓRIA
+// ==========================================
+
+function somVitoria() {
+
+    tocarSom(
+        650,
+        .12,
+        "sine",
+        .085
+    );
+
+
+    setTimeout(
+        () => {
+
+            tocarSom(
+                850,
+                .12,
+                "sine",
+                .085
+            );
+
+        },
+        120
+    );
+
+
+    setTimeout(
+        () => {
+
+            tocarSom(
+                1050,
+                .2,
+                "sine",
+                .085
+            );
+
+        },
+        240
+    );
+
+}
+
+
+// ==========================================
+// EMBARALHAR
+// ==========================================
+
+function embaralhar(array) {
+
+    const resultado =
+        [...array];
+
+
+    for (
+        let i =
+            resultado.length - 1;
+
+        i > 0;
+
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() *
+                (i + 1)
+            );
+
+
+        [
+            resultado[i],
+            resultado[j]
+        ] =
+        [
+            resultado[j],
+            resultado[i]
+        ];
+
+    }
+
+
+    return resultado;
+
+}
+
+
+// ==========================================
+// SALVAR ORDEM DAS PERGUNTAS
+// ==========================================
+
+function salvarOrdemPerguntas() {
+
+    const indices =
+        perguntasEmbaralhadas.map(
+            pergunta => {
+
+                return perguntas.indexOf(
+                    pergunta
+                );
+
+            }
+        );
+
+
+    localStorage.setItem(
+        CHAVE_ORDEM_PERGUNTAS,
+        JSON.stringify(indices)
+    );
+
+}
+
+
+// ==========================================
+// CARREGAR ORDEM DAS PERGUNTAS
+// ==========================================
+
+function carregarOrdemPerguntas() {
+
+    const salvo =
+        localStorage.getItem(
+            CHAVE_ORDEM_PERGUNTAS
+        );
+
+
+    if (!salvo) {
+
+        return false;
+
+    }
+
+
+    try {
+
+        const indices =
+            JSON.parse(salvo);
+
+
+        if (
+            !Array.isArray(indices)
+        ) {
+
+            return false;
+
+        }
+
+
+        if (
+            indices.length !==
+            TOTAL_PERGUNTAS
+        ) {
+
+            return false;
+
+        }
+
+
+        const reconstruidas =
+            indices.map(
+                indice =>
+                    perguntas[indice]
+            );
+
+
+        if (
+            reconstruidas.some(
+                pergunta =>
+                    !pergunta
+            )
+        ) {
+
+            return false;
+
+        }
+
+
+        perguntasEmbaralhadas =
+            reconstruidas;
+
+
+        return true;
+
+    } catch (erro) {
+
+        console.warn(
+            "Não foi possível carregar a ordem das perguntas.",
+            erro
+        );
+
+
+        return false;
+
+    }
+
+}
+
+
+// ==========================================
+// TEMPO DA FASE
+// ==========================================
+
+function obterTempoDaFase() {
+
+    if (
+        fase <= 5
+    ) {
+
+        return 25;
+
+    }
+
+
+    if (
+        fase <= 10
+    ) {
+
+        return 15;
+
+    }
+
+
+    return 10;
+
+}
+
+
+// ==========================================
+// PREPARAR TODAS AS PERGUNTAS
+// ==========================================
+
+function prepararPerguntas() {
+
+    perguntasEmbaralhadas =
+        embaralhar(
+            perguntas
+        );
+
+
+    salvarOrdemPerguntas();
+
+
+    prepararFase();
+
+}
+
+
+// ==========================================
+// PREPARAR FASE
+//
+// COMEÇA NA PERGUNTA 1
+// ==========================================
+
+function prepararFase() {
+
+    const inicio =
+        (fase - 1) *
+        PERGUNTAS_POR_FASE;
+
+
+    const fim =
+        inicio +
+        PERGUNTAS_POR_FASE;
+
+
+    perguntasDaFase =
+        perguntasEmbaralhadas.slice(
+            inicio,
+            fim
+        );
+
+
+    perguntaAtual = 0;
+
+
+    salvarProgresso();
+
+}
+
+
+// ==========================================
+// PREPARAR FASE
+//
+// MANTÉM A PERGUNTA ATUAL
+// ==========================================
+
+function prepararFaseMantendoPergunta() {
+
+    const inicio =
+        (fase - 1) *
+        PERGUNTAS_POR_FASE;
+
+
+    const fim =
+        inicio +
+        PERGUNTAS_POR_FASE;
+
+
+    perguntasDaFase =
+        perguntasEmbaralhadas.slice(
+            inicio,
+            fim
+        );
+
+}
+
+
+// ==========================================
+// SALVAR JOGO
+// ==========================================
+
+function salvarProgresso() {
+
+    localStorage.setItem(
+        CHAVE_VIDAS,
+        String(vidas)
+    );
+
+
+    localStorage.setItem(
+        CHAVE_MOEDAS,
+        String(moedas)
+    );
+
+
+    localStorage.setItem(
+        CHAVE_FASE,
+        String(fase)
+    );
+
+
+    localStorage.setItem(
+        CHAVE_PERGUNTA,
+        String(perguntaAtual)
+    );
+
+
+    if (
+        perguntasEmbaralhadas.length ===
+        TOTAL_PERGUNTAS
+    ) {
+
+        salvarOrdemPerguntas();
+
+    }
+
+}
+
+
+// ==========================================
+// ATUALIZAR INTERFACE
+// ==========================================
+
+function atualizarInterface() {
+
+    const elementoVidas =
+        document.getElementById(
+            "vidas"
+        );
+
+
+    const elementoMoedas =
+        document.getElementById(
+            "moedas"
+        );
+
+
+    const elementoFase =
+        document.getElementById(
+            "fase"
+        );
+
+
+    if (elementoVidas) {
+
+        elementoVidas.textContent =
+            vidas;
+
+    }
+
+
+    if (elementoMoedas) {
+
+        elementoMoedas.textContent =
+            moedas;
+
+    }
+
+
+    if (elementoFase) {
+
+        elementoFase.textContent =
+            fase;
+
+    }
+
+
+    atualizarBotaoTentarNovamente();
+
+
+    salvarProgresso();
+
+}
 
 
 // ==========================================
@@ -109,481 +809,23 @@ if (
 }
 
 
-// ==========================================
-// CARREGAR NÚMERO
-// ==========================================
-
-function carregarNumero(
-    chave,
-    valorPadrao
+if (
+    !Number.isFinite(perguntaAtual) ||
+    perguntaAtual < 0
 ) {
-
-    const valorSalvo =
-        localStorage.getItem(
-            chave
-        );
-
-
-    // Usuário novo
-
-    if (
-        valorSalvo === null
-    ) {
-
-        return valorPadrao;
-
-    }
-
-
-    const numero =
-        Number(valorSalvo);
-
-
-    if (
-        !Number.isFinite(numero)
-    ) {
-
-        return valorPadrao;
-
-    }
-
-
-    return numero;
-
-}
-
-
-// ==========================================
-// ÁUDIO
-// ==========================================
-
-let audioContext = null;
-
-
-function obterAudio() {
-
-    if (
-        !audioContext
-    ) {
-
-        const AudioContext =
-            window.AudioContext ||
-            window.webkitAudioContext;
-
-
-        if (
-            !AudioContext
-        ) {
-
-            return null;
-
-        }
-
-
-        audioContext =
-            new AudioContext();
-
-    }
-
-
-    if (
-        audioContext.state ===
-        "suspended"
-    ) {
-
-        audioContext.resume();
-
-    }
-
-
-    return audioContext;
-
-}
-
-
-// ==========================================
-// TOCAR SOM
-// ==========================================
-
-function tocarSom(
-    frequencia,
-    duracao = 0.08,
-    tipo = "sine",
-    volume = 0.06
-) {
-
-    const audio =
-        obterAudio();
-
-
-    if (
-        !audio
-    ) {
-
-        return;
-
-    }
-
-
-    const oscilador =
-        audio.createOscillator();
-
-
-    const ganho =
-        audio.createGain();
-
-
-    oscilador.type =
-        tipo;
-
-
-    oscilador.frequency.value =
-        frequencia;
-
-
-    ganho.gain.setValueAtTime(
-        volume,
-        audio.currentTime
-    );
-
-
-    ganho.gain.exponentialRampToValueAtTime(
-        0.001,
-        audio.currentTime +
-        duracao
-    );
-
-
-    oscilador.connect(
-        ganho
-    );
-
-
-    ganho.connect(
-        audio.destination
-    );
-
-
-    oscilador.start();
-
-
-    oscilador.stop(
-        audio.currentTime +
-        duracao
-    );
-
-}
-
-
-// ==========================================
-// SONS
-// ==========================================
-
-function somClique() {
-
-    tocarSom(
-        500,
-        .07,
-        "sine",
-        .045
-    );
-
-}
-
-
-function somAcerto() {
-
-    tocarSom(
-        650,
-        .08,
-        "sine",
-        .06
-    );
-
-
-    setTimeout(
-        () => {
-
-            tocarSom(
-                850,
-                .12,
-                "sine",
-                .06
-            );
-
-        },
-        70
-    );
-
-}
-
-
-function somErro() {
-
-    tocarSom(
-        180,
-        .18,
-        "sawtooth",
-        .045
-    );
-
-}
-
-
-function somCompra() {
-
-    tocarSom(
-        500,
-        .08,
-        "sine",
-        .05
-    );
-
-
-    setTimeout(
-        () => {
-
-            tocarSom(
-                750,
-                .12,
-                "sine",
-                .05
-            );
-
-        },
-        80
-    );
-
-}
-
-
-function somTempoEsgotado() {
-
-    tocarSom(
-        300,
-        .12,
-        "sawtooth",
-        .06
-    );
-
-
-    setTimeout(
-        () => {
-
-            tocarSom(
-                180,
-                .25,
-                "sawtooth",
-                .055
-            );
-
-        },
-        120
-    );
-
-}
-
-
-// ==========================================
-// EMBARALHAR
-// ==========================================
-
-function embaralhar(
-    array
-) {
-
-    const resultado =
-        [...array];
-
-
-    for (
-        let i =
-            resultado.length - 1;
-
-        i > 0;
-
-        i--
-    ) {
-
-        const j =
-            Math.floor(
-                Math.random() *
-                (i + 1)
-            );
-
-
-        [
-            resultado[i],
-            resultado[j]
-        ] =
-        [
-            resultado[j],
-            resultado[i]
-        ];
-
-    }
-
-
-    return resultado;
-
-}
-
-
-// ==========================================
-// TEMPO DA FASE
-// ==========================================
-
-function obterTempoDaFase() {
-
-    if (
-        fase <= 5
-    ) {
-
-        return 25;
-
-    }
-
-
-    if (
-        fase <= 10
-    ) {
-
-        return 15;
-
-    }
-
-
-    return 10;
-
-}
-
-
-// ==========================================
-// PREPARAR PERGUNTAS
-// ==========================================
-
-function prepararPerguntas() {
-
-    perguntasEmbaralhadas =
-        embaralhar(
-            perguntas
-        );
-
-
-    prepararFase();
-
-}
-
-
-// ==========================================
-// PREPARAR FASE
-// ==========================================
-
-function prepararFase() {
-
-    const inicio =
-        (fase - 1) *
-        PERGUNTAS_POR_FASE;
-
-
-    const fim =
-        inicio +
-        PERGUNTAS_POR_FASE;
-
-
-    perguntasDaFase =
-        perguntasEmbaralhadas.slice(
-            inicio,
-            fim
-        );
-
 
     perguntaAtual = 0;
 
 }
 
 
-// ==========================================
-// SALVAR JOGO
-// ==========================================
+if (
+    perguntaAtual >=
+    PERGUNTAS_POR_FASE
+) {
 
-function salvarJogo() {
-
-    localStorage.setItem(
-        "qiquiz_vidas",
-        String(vidas)
-    );
-
-
-    localStorage.setItem(
-        "qiquiz_moedas",
-        String(moedas)
-    );
-
-
-    localStorage.setItem(
-        "qiquiz_fase",
-        String(fase)
-    );
-
-}
-
-
-// ==========================================
-// ATUALIZAR INTERFACE
-// ==========================================
-
-function atualizarInterface() {
-
-    const elementoVidas =
-        document.getElementById(
-            "vidas"
-        );
-
-
-    const elementoMoedas =
-        document.getElementById(
-            "moedas"
-        );
-
-
-    const elementoFase =
-        document.getElementById(
-            "fase"
-        );
-
-
-    if (
-        elementoVidas
-    ) {
-
-        elementoVidas.textContent =
-            vidas;
-
-    }
-
-
-    if (
-        elementoMoedas
-    ) {
-
-        elementoMoedas.textContent =
-            moedas;
-
-    }
-
-
-    if (
-        elementoFase
-    ) {
-
-        elementoFase.textContent =
-            fase;
-
-    }
-
-
-    salvarJogo();
+    perguntaAtual =
+        PERGUNTAS_POR_FASE - 1;
 
 }
 
@@ -692,9 +934,7 @@ function atualizarCronometroVisual() {
         );
 
 
-    if (
-        tempo
-    ) {
+    if (tempo) {
 
         tempo.textContent =
             tempoRestante;
@@ -702,16 +942,13 @@ function atualizarCronometroVisual() {
     }
 
 
-    if (
-        barra
-    ) {
+    if (barra) {
 
         const porcentagem =
             (
                 tempoRestante /
                 tempoTotal
-            ) *
-            100;
+            ) * 100;
 
 
         barra.style.width =
@@ -733,6 +970,7 @@ function atualizarCronometroVisual() {
             );
 
         }
+
         else if (
             porcentagem <= 60
         ) {
@@ -746,9 +984,7 @@ function atualizarCronometroVisual() {
     }
 
 
-    if (
-        texto
-    ) {
+    if (texto) {
 
         texto.classList.remove(
             "tempo-perigo"
@@ -771,7 +1007,7 @@ function atualizarCronometroVisual() {
 
 
 // ==========================================
-// POPUP DE VIDA
+// POPUP VIDA
 // ==========================================
 
 function mostrarVidaPerdida() {
@@ -782,39 +1018,24 @@ function mostrarVidaPerdida() {
         );
 
 
-    if (
-        !popup
-    ) {
-
-        console.warn(
-            "Elemento #vida-popup não encontrado."
-        );
+    if (!popup) {
 
         return;
 
     }
 
 
-    // Garante que o texto esteja correto
-
     popup.textContent =
         "-1 ❤️";
 
-
-    // Remove a classe
 
     popup.classList.remove(
         "mostrar"
     );
 
 
-    // Força o navegador a reiniciar
-    // a animação CSS
-
     void popup.offsetWidth;
 
-
-    // Adiciona novamente
 
     popup.classList.add(
         "mostrar"
@@ -827,17 +1048,13 @@ function mostrarVidaPerdida() {
     );
 
 
-    // Anima o contador do topo
-
     const contador =
         document.getElementById(
             "contador-vidas"
         );
 
 
-    if (
-        contador
-    ) {
+    if (contador) {
 
         contador.classList.remove(
             "vida-animada"
@@ -853,8 +1070,6 @@ function mostrarVidaPerdida() {
 
     }
 
-
-    // Remove a classe depois da animação
 
     setTimeout(
         () => {
@@ -877,7 +1092,7 @@ function mostrarVidaPerdida() {
 
 
 // ==========================================
-// POPUP DE MOEDA
+// POPUP MOEDA
 // ==========================================
 
 function mostrarMoedaGanha() {
@@ -888,9 +1103,7 @@ function mostrarMoedaGanha() {
         );
 
 
-    if (
-        !popup
-    ) {
+    if (!popup) {
 
         return;
 
@@ -920,9 +1133,7 @@ function mostrarMoedaGanha() {
         );
 
 
-    if (
-        contador
-    ) {
+    if (contador) {
 
         contador.classList.remove(
             "moeda-animada"
@@ -955,9 +1166,7 @@ function mostrarNotificacao(
         );
 
 
-    if (
-        !notificacao
-    ) {
+    if (!notificacao) {
 
         return;
 
@@ -996,7 +1205,7 @@ function mostrarNotificacao(
 
 
 // ==========================================
-// ESCONDER TODAS AS TELAS
+// ESCONDER TELAS
 // ==========================================
 
 function esconderTelas() {
@@ -1027,9 +1236,7 @@ function esconderTelas() {
                 );
 
 
-            if (
-                elemento
-            ) {
+            if (elemento) {
 
                 elemento.classList.add(
                     "hidden"
@@ -1061,9 +1268,7 @@ function mostrarMenu() {
         );
 
 
-    if (
-        menu
-    ) {
+    if (menu) {
 
         menu.classList.remove(
             "hidden"
@@ -1094,25 +1299,55 @@ function iniciarJogo() {
     }
 
 
+    /*
+        Se ainda não existe uma ordem
+        de perguntas, cria uma nova.
+    */
+
     if (
         perguntasEmbaralhadas.length === 0
     ) {
 
-        prepararPerguntas();
+        const carregou =
+            carregarOrdemPerguntas();
+
+
+        if (!carregou) {
+
+            prepararPerguntas();
+
+        }
 
     }
 
 
-    if (
-        perguntasDaFase.length === 0
-    ) {
+    /*
+        Monta novamente a fase atual,
+        mas NÃO altera perguntaAtual.
+    */
 
-        prepararFase();
-
-    }
+    prepararFaseMantendoPergunta();
 
 
     esconderTelas();
+
+
+    /*
+        Se a pergunta atual já chegou
+        ao final das 10 perguntas,
+        significa que a fase está completa.
+    */
+
+    if (
+        perguntaAtual >=
+        PERGUNTAS_POR_FASE
+    ) {
+
+        completarFase();
+
+        return;
+
+    }
 
 
     const quiz =
@@ -1121,9 +1356,7 @@ function iniciarJogo() {
         );
 
 
-    if (
-        quiz
-    ) {
+    if (quiz) {
 
         quiz.classList.remove(
             "hidden"
@@ -1216,6 +1449,11 @@ function mostrarPergunta() {
         "";
 
 
+    /*
+        Embaralha somente as alternativas,
+        sem alterar a resposta correta.
+    */
+
     const opcoes =
         pergunta.alternativas.map(
             (
@@ -1294,7 +1532,7 @@ function mostrarPergunta() {
 
 
 // ==========================================
-// RESPOSTA
+// RESPONDER
 // ==========================================
 
 function responder(
@@ -1349,9 +1587,11 @@ function responder(
         ];
 
 
-    // ======================================
-    // ACERTO
-    // ======================================
+    /*
+        ==========================
+        ACERTO
+        ==========================
+    */
 
     if (
         indiceEscolhido ===
@@ -1382,7 +1622,23 @@ function responder(
                 perguntaAtual++;
 
 
-                mostrarPergunta();
+                salvarProgresso();
+
+
+                if (
+                    perguntaAtual >=
+                    PERGUNTAS_POR_FASE
+                ) {
+
+                    completarFase();
+
+                }
+
+                else {
+
+                    mostrarPergunta();
+
+                }
 
             },
             800
@@ -1394,9 +1650,11 @@ function responder(
     }
 
 
-    // ======================================
-    // ERRO
-    // ======================================
+    /*
+        ==========================
+        ERRO
+        ==========================
+    */
 
     botaoClicado.classList.add(
         "wrong"
@@ -1416,6 +1674,14 @@ function responder(
                 vidas <= 0
             ) {
 
+                /*
+                    NÃO aumentamos perguntaAtual.
+
+                    Assim o Game Over sabe
+                    exatamente qual pergunta
+                    causou a morte.
+                */
+
                 mostrarGameOver();
 
                 return;
@@ -1426,7 +1692,23 @@ function responder(
             perguntaAtual++;
 
 
-            mostrarPergunta();
+            salvarProgresso();
+
+
+            if (
+                perguntaAtual >=
+                PERGUNTAS_POR_FASE
+            ) {
+
+                completarFase();
+
+            }
+
+            else {
+
+                mostrarPergunta();
+
+            }
 
         },
         1000
@@ -1462,9 +1744,6 @@ function perderVida() {
     }
 
 
-    // MOSTRA A ANIMAÇÃO
-    // ANTES DE ATUALIZAR O CONTADOR
-
     mostrarVidaPerdida();
 
 
@@ -1498,8 +1777,6 @@ function tempoAcabou() {
     somTempoEsgotado();
 
 
-    // Perde exatamente 1 vida
-
     perderVida();
 
 
@@ -1509,6 +1786,13 @@ function tempoAcabou() {
             if (
                 vidas <= 0
             ) {
+
+                /*
+                    Mantém a pergunta atual.
+
+                    O jogador poderá pagar 25 💸
+                    e voltar exatamente aqui.
+                */
 
                 mostrarGameOver();
 
@@ -1520,7 +1804,23 @@ function tempoAcabou() {
             perguntaAtual++;
 
 
-            mostrarPergunta();
+            salvarProgresso();
+
+
+            if (
+                perguntaAtual >=
+                PERGUNTAS_POR_FASE
+            ) {
+
+                completarFase();
+
+            }
+
+            else {
+
+                mostrarPergunta();
+
+            }
 
         },
         1150
@@ -1547,9 +1847,21 @@ function completarFase() {
         );
 
 
-    if (
-        tela
-    ) {
+    const numero =
+        document.getElementById(
+            "numero-fase-completa"
+        );
+
+
+    if (numero) {
+
+        numero.textContent =
+            fase;
+
+    }
+
+
+    if (tela) {
 
         tela.classList.remove(
             "hidden"
@@ -1558,23 +1870,7 @@ function completarFase() {
     }
 
 
-    const numero =
-        document.getElementById(
-            "numero-fase-completa"
-        );
-
-
-    if (
-        numero
-    ) {
-
-        numero.textContent =
-            fase;
-
-    }
-
-
-    atualizarInterface();
+    salvarProgresso();
 
 
     mostrarNotificacao(
@@ -1604,7 +1900,14 @@ function proximaFase() {
     fase++;
 
 
+    perguntaAtual =
+        0;
+
+
     prepararFase();
+
+
+    salvarProgresso();
 
 
     esconderTelas();
@@ -1616,9 +1919,7 @@ function proximaFase() {
         );
 
 
-    if (
-        quiz
-    ) {
+    if (quiz) {
 
         quiz.classList.remove(
             "hidden"
@@ -1653,9 +1954,38 @@ function mostrarGameOver() {
         );
 
 
-    if (
-        tela
-    ) {
+    const faseGameOver =
+        document.getElementById(
+            "fase-game-over"
+        );
+
+
+    const perguntaGameOver =
+        document.getElementById(
+            "pergunta-game-over"
+        );
+
+
+    if (faseGameOver) {
+
+        faseGameOver.textContent =
+            fase;
+
+    }
+
+
+    if (perguntaGameOver) {
+
+        perguntaGameOver.textContent =
+            perguntaAtual + 1;
+
+    }
+
+
+    atualizarBotaoTentarNovamente();
+
+
+    if (tela) {
 
         tela.classList.remove(
             "hidden"
@@ -1664,7 +1994,217 @@ function mostrarGameOver() {
     }
 
 
+    salvarProgresso();
+
+}
+
+
+// ==========================================
+// ATUALIZAR BOTÃO DE RETRY
+// ==========================================
+
+function atualizarBotaoTentarNovamente() {
+
+    const botao =
+        document.getElementById(
+            "botao-tentar-novamente"
+        );
+
+
+    const info =
+        document.getElementById(
+            "game-over-moedas"
+        );
+
+
+    if (!botao) {
+
+        return;
+
+    }
+
+
+    botao.disabled =
+        moedas < PRECO_VIDA;
+
+
+    if (info) {
+
+        if (
+            moedas >= PRECO_VIDA
+        ) {
+
+            info.textContent =
+                `Você tem ${moedas} 💸`;
+
+        }
+
+        else {
+
+            info.textContent =
+                `Você tem ${moedas} 💸 — faltam ${PRECO_VIDA - moedas} 💸`;
+
+        }
+
+    }
+
+}
+
+
+// ==========================================
+// TENTAR NOVAMENTE
+// ==========================================
+
+function tentarNovamente() {
+
+    /*
+        Só pode usar o retry
+        quando está sem vidas.
+    */
+
+    if (
+        vidas > 0
+    ) {
+
+        mostrarNotificacao(
+            "❤️ Você ainda tem uma vida!"
+        );
+
+        return;
+
+    }
+
+
+    /*
+        Não possui 25 moedas.
+    */
+
+    if (
+        moedas < PRECO_VIDA
+    ) {
+
+        mostrarNotificacao(
+            "💸 Você precisa de 25 moedas!"
+        );
+
+
+        somErro();
+
+
+        return;
+
+    }
+
+
+    /*
+        Paga a tentativa.
+    */
+
+    moedas -=
+        PRECO_VIDA;
+
+
+    /*
+        Recebe exatamente 1 vida.
+    */
+
+    vidas = 1;
+
+
+    /*
+        NÃO alteramos:
+
+        fase
+        perguntaAtual
+
+        Portanto o jogador volta
+        exatamente para onde morreu.
+    */
+
+    prepararFaseMantendoPergunta();
+
+
+    salvarProgresso();
+
+
+    somCompra();
+
+
+    esconderTelas();
+
+
+    const quiz =
+        document.getElementById(
+            "quiz"
+        );
+
+
+    if (quiz) {
+
+        quiz.classList.remove(
+            "hidden"
+        );
+
+    }
+
+
     atualizarInterface();
+
+
+    mostrarNotificacao(
+        `❤️ Voltando para a Fase ${fase}, pergunta ${perguntaAtual + 1}!`
+    );
+
+
+    mostrarPergunta();
+
+}
+
+
+// ==========================================
+// VOLTAR AO MENU DURANTE A PARTIDA
+// ==========================================
+
+function voltarMenuDuranteJogo() {
+
+    pararCronometro();
+
+
+    /*
+        AQUI NÃO RESETAMOS NADA.
+
+        Fase:
+        permanece igual.
+
+        Pergunta:
+        permanece igual.
+
+        Vidas:
+        permanecem iguais.
+
+        Moedas:
+        permanecem iguais.
+
+        Portanto:
+
+        Fase 3 / Pergunta 5
+        ↓
+        MENU
+        ↓
+        JOGAR
+        ↓
+        Fase 3 / Pergunta 5
+    */
+
+    salvarProgresso();
+
+
+    mostrarMenu();
+
+
+    mostrarNotificacao(
+        `💾 Progresso salvo — Fase ${fase}, pergunta ${perguntaAtual + 1}`
+    );
 
 }
 
@@ -1678,26 +2218,44 @@ function voltarMenu() {
     pararCronometro();
 
 
-    // Só recupera vidas quando
-    // realmente chegou a 0.
+    /*
+        AQUI é diferente.
+
+        Se o jogador morreu e escolheu
+        VOLTAR AO MENU, a tentativa atual
+        é abandonada.
+
+        Portanto:
+
+        Fase → 1
+        Pergunta → 1
+        Vidas → 3
+
+        As moedas NÃO são resetadas.
+    */
 
     if (
-        vidas === 0
+        vidas <= 0
     ) {
 
         vidas =
             VIDAS_INICIAIS;
 
 
-        fase = 1;
+        fase =
+            1;
+
+
+        perguntaAtual =
+            0;
 
 
         prepararPerguntas();
 
+
+        salvarProgresso();
+
     }
-
-
-    salvarJogo();
 
 
     mostrarMenu();
@@ -1723,9 +2281,7 @@ function abrirLoja() {
         );
 
 
-    if (
-        loja
-    ) {
+    if (loja) {
 
         loja.classList.remove(
             "hidden"
@@ -1755,12 +2311,7 @@ function comprarVida() {
         );
 
 
-        tocarSom(
-            180,
-            .15,
-            "sawtooth",
-            .04
-        );
+        somErro();
 
 
         return;
@@ -1789,10 +2340,40 @@ function comprarVida() {
 
 
 // ==========================================
-// REINICIAR JOGO
+// CONFIRMAR REINÍCIO
 // ==========================================
 
-function reiniciarJogo() {
+function confirmarReinicioProgresso() {
+
+    const confirmar =
+        window.confirm(
+            "⚠️ Tem certeza que deseja reiniciar seu progresso?\n\n" +
+            "Isso apagará sua fase e pergunta atuais.\n\n" +
+            "Você voltará para:\n" +
+            "3 ❤️\n" +
+            "50 💸\n" +
+            "Fase 1\n" +
+            "Pergunta 1"
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    reiniciarProgresso();
+
+}
+
+
+// ==========================================
+// REINICIAR TODO O PROGRESSO
+// ==========================================
+
+function reiniciarProgresso() {
 
     pararCronometro();
 
@@ -1813,18 +2394,34 @@ function reiniciarJogo() {
         0;
 
 
+    /*
+        Cria uma nova ordem
+        das 250 perguntas.
+    */
+
     prepararPerguntas();
 
 
-    salvarJogo();
+    salvarProgresso();
 
 
     mostrarMenu();
 
 
     mostrarNotificacao(
-        "🔄 Jogo reiniciado!"
+        "🔄 Progresso reiniciado!"
     );
+
+}
+
+
+// ==========================================
+// REINICIAR JOGO APÓS VITÓRIA
+// ==========================================
+
+function reiniciarJogo() {
+
+    reiniciarProgresso();
 
 }
 
@@ -1847,9 +2444,7 @@ function vitoria() {
         );
 
 
-    if (
-        tela
-    ) {
+    if (tela) {
 
         tela.classList.remove(
             "hidden"
@@ -1861,42 +2456,7 @@ function vitoria() {
     atualizarInterface();
 
 
-    tocarSom(
-        650,
-        .12,
-        "sine",
-        .06
-    );
-
-
-    setTimeout(
-        () => {
-
-            tocarSom(
-                850,
-                .12,
-                "sine",
-                .06
-            );
-
-        },
-        120
-    );
-
-
-    setTimeout(
-        () => {
-
-            tocarSom(
-                1050,
-                .2,
-                "sine",
-                .06
-            );
-
-        },
-        240
-    );
+    somVitoria();
 
 }
 
@@ -1915,14 +2475,17 @@ document.addEventListener(
             );
 
 
-        if (
-            !botao
-        ) {
+        if (!botao) {
 
             return;
 
         }
 
+
+        /*
+            Esses botões possuem sons
+            próprios.
+        */
 
         const temSomProprio =
 
@@ -1934,12 +2497,16 @@ document.addEventListener(
 
             botao.classList.contains(
                 "buy-button"
+            )
+
+            ||
+
+            botao.classList.contains(
+                "retry-button"
             );
 
 
-        if (
-            !temSomProprio
-        ) {
+        if (!temSomProprio) {
 
             somClique();
 
@@ -1953,6 +2520,38 @@ document.addEventListener(
 // INICIALIZAÇÃO
 // ==========================================
 
-prepararPerguntas();
+(function inicializarJogo() {
 
-atualizarInterface();
+    /*
+        Primeiro tenta recuperar
+        exatamente a mesma ordem das
+        perguntas que estava salva.
+    */
+
+    const carregou =
+        carregarOrdemPerguntas();
+
+
+    /*
+        Se não existir uma ordem salva,
+        cria uma nova.
+    */
+
+    if (!carregou) {
+
+        prepararPerguntas();
+
+    }
+
+
+    /*
+        Monta a fase atual sem alterar
+        a pergunta salva.
+    */
+
+    prepararFaseMantendoPergunta();
+
+
+    atualizarInterface();
+
+})();
