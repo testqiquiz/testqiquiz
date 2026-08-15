@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>qiquiz</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+</head>
+
+<body>
+
+    <!-- Marca d'água -->
+    <div class="marca-agua">
+        Criado por: Marcos Alexandre
+    </div>
+
+    <!-- Formas decorativas -->
+
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+
+    <!-- ==============================
+         TOPO
+    =============================== -->
+
+    <header class="topbar">
+
+        <div class="logo">
+            qi<span>quiz</span>
+        </div>
+
+        <div class="stats">
+
+            <div
+                id="contador-vidas"
+                class="stat stat-vida"
+            >
+                ❤️
+                <span id="vidas">3</span>
+            </div>
+
+            <div
+                id="contador-moedas"
+                class="stat stat-moeda"
+            >
+                💸
+                <span id="moedas">50</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         CONTEÚDO
+    =============================== -->
+
+    <main>
+
+
+        <!-- ==========================
+             MENU
+        =========================== -->
+
+        <section
+            id="menu"
+            class="screen"
+        >
+
+            <div class="menu-card">
+
+                <div class="personagem-container">
+
+                    <div class="personagem-sombra"></div>
+
+                    <div class="cerebro-personagem">
+
+                        <div class="cerebro-antena">
+                            ✨
+                        </div>
+
+                        <div class="cerebro-corpo">
+
+                            <div class="cerebro-detalhe detalhe-1"></div>
+                            <div class="cerebro-detalhe detalhe-2"></div>
+                            <div class="cerebro-detalhe detalhe-3"></div>
+
+                            <div class="cerebro-olho olho-esquerdo"></div>
+                            <div class="cerebro-olho olho-direito"></div>
+
+                            <div class="cerebro-sorriso">
+                                ◡
+                            </div>
+
+                        </div>
+
+                        <div class="cerebro-braco cerebro-braco-esquerdo">
+                            👋
+                        </div>
+
+                        <div class="cerebro-braco cerebro-braco-direito">
+                            👋
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <h1>
+                    qi<span>quiz</span>
+                </h1>
+
+
+                <p class="menu-subtitle">
+                    Teste seus conhecimentos!
+                </p>
+
+
+                <div class="menu-info">
+
+                    <div>
+                        🧠
+                        <strong>
+                            250 perguntas
+                        </strong>
+                    </div>
+
+                    <div>
+                        🏆
+                        <strong>
+                            25 fases
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="main-button"
+                    onclick="iniciarJogo()"
+                >
+                    🎮 JOGAR
+                </button>
+
+
+                <button
+                    class="secondary-button"
+                    onclick="abrirLoja()"
+                >
+                    🛒 LOJA
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             QUIZ
+        =========================== -->
+
+        <section
+            id="quiz"
+            class="screen hidden"
+        >
+
+            <div class="quiz-card">
+
+
+                <!-- Personagem -->
+
+                <div class="personagem-quiz">
+
+                    <div class="pensamento pensamento-1">
+                        •
+                    </div>
+
+                    <div class="pensamento pensamento-2">
+                        •
+                    </div>
+
+                    <div class="pensamento pensamento-3">
+                        ?
+                    </div>
+
+
+                    <div class="cerebro-pensando">
+
+                        <div class="cerebro-pensando-corpo">
+
+                            <div class="cerebro-pensando-detalhe detalhe-a"></div>
+                            <div class="cerebro-pensando-detalhe detalhe-b"></div>
+                            <div class="cerebro-pensando-detalhe detalhe-c"></div>
+
+                            <div class="cerebro-pensando-olho olho-pensando-1"></div>
+                            <div class="cerebro-pensando-olho olho-pensando-2"></div>
+
+                            <div class="cerebro-pensando-boca">
+                                ~
+                            </div>
+
+                        </div>
+
+
+                        <div class="mao-pensando">
+                            🤔
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Informações da fase -->
+
+                <div class="quiz-info">
+
+                    <span class="fase-badge">
+
+                        ⭐ Fase
+
+                        <span id="fase">
+                            1
+                        </span>
+
+                    </span>
+
+
+                    <span
+                        id="contador-pergunta"
+                        class="pergunta-badge"
+                    >
+                        Pergunta 1/10
+                    </span>
+
+                </div>
+
+
+
+                <!-- Cronômetro -->
+
+                <div class="timer-area">
+
+                    <div class="timer-text">
+
+                        ⏱️
+
+                        <span id="tempo">
+                            25
+                        </span>
+
+                        s
+
+                    </div>
+
+
+                    <div class="timer-container">
+
+                        <div
+                            id="timer-bar"
+                            class="timer-bar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="pergunta-icon">
+                    🧠
+                </div>
+
+
+                <h2 id="pergunta">
+                    Pergunta
+                </h2>
+
+
+                <div
+                    id="alternativas"
+                    class="answers"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             LOJA
+        =========================== -->
+
+        <section
+            id="loja"
+            class="screen hidden"
+        >
+
+            <div class="shop-card">
+
+                <div class="shop-icon">
+                    🛒
+                </div>
+
+
+                <h2>
+                    Loja
+                </h2>
+
+
+                <p>
+                    Use suas moedas para comprar vidas!
+                </p>
+
+
+                <div class="shop-item">
+
+                    <div class="shop-item-icon">
+                        ❤️
+                    </div>
+
+
+                    <div class="shop-item-info">
+
+                        <strong>
+                            Vida extra
+                        </strong>
+
+                        <span>
+                            +1 vida
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="buy-button"
+                        onclick="comprarVida()"
+                    >
+                        💸 25
+                    </button>
+
+                </div>
+
+
+                <button
+                    class="secondary-button"
+                    onclick="mostrarMenu()"
+                >
+                    ← VOLTAR
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             FASE COMPLETA
+        =========================== -->
+
+        <section
+            id="fase-completa"
+            class="screen hidden"
+        >
+
+            <div class="menu-card celebration-card">
+
+                <div class="celebration">
+                    🎉
+                </div>
+
+
+                <h2>
+                    Fase completa!
+                </h2>
+
+
+                <p>
+
+                    Você completou a fase
+
+                    <strong id="numero-fase-completa">
+                        1
+                    </strong>!
+
+                </p>
+
+
+                <p
+                    id="moedas-ganhas"
+                    class="reward-text"
+                >
+                    💸 As moedas foram recebidas pelos acertos!
+                </p>
+
+
+                <button
+                    class="main-button"
+                    onclick="proximaFase()"
+                >
+                    PRÓXIMA FASE →
+                </button>
+
+
+                <button
+                    class="secondary-button"
+                    onclick="mostrarMenu()"
+                >
+                    MENU
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             GAME OVER
+        =========================== -->
+
+        <section
+            id="game-over"
+            class="screen hidden"
+        >
+
+            <div class="menu-card gameover-card">
+
+                <div class="gameover-icon">
+                    😵
+                </div>
+
+
+                <h2>
+                    Game Over!
+                </h2>
+
+
+                <p>
+                    Você ficou sem vidas.
+                </p>
+
+
+                <p>
+                    Ao voltar para o menu,
+                    você receberá 3 vidas novamente.
+                </p>
+
+
+                <button
+                    class="main-button"
+                    onclick="voltarMenu()"
+                >
+                    ❤️ VOLTAR AO MENU
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             VITÓRIA
+        =========================== -->
+
+        <section
+            id="vitoria"
+            class="screen hidden"
+        >
+
+            <div class="menu-card victory-card">
+
+                <div class="victory-icon">
+                    🏆
+                </div>
+
+
+                <h2>
+                    PARABÉNS!
+                </h2>
+
+
+                <p>
+                    Você completou todas as 25 fases!
+                </p>
+
+
+                <p class="victory-text">
+                    Você respondeu todas as 250 perguntas!
+                </p>
+
+
+                <button
+                    class="main-button"
+                    onclick="reiniciarJogo()"
+                >
+                    🔄 JOGAR NOVAMENTE
+                </button>
+
+
+                <button
+                    class="secondary-button"
+                    onclick="mostrarMenu()"
+                >
+                    MENU
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==============================
+         POPUPS
+    =============================== -->
+
+    <div
+        id="moeda-popup"
+        class="moeda-popup"
+        aria-hidden="true"
+    >
+        +1 💸
+    </div>
+
+
+    <div
+        id="vida-popup"
+        class="vida-popup"
+        aria-hidden="true"
+    >
+        -1 ❤️
+    </div>
+
+
+    <div
+        id="notificacao"
+        class="notificacao"
+        aria-hidden="true"
+    ></div>
+
+
+
+    <!-- ==============================
+         RODAPÉ
+    =============================== -->
+
+    <footer>
+
+        <span>
+            © 2026 qiquiz
+        </span>
+
+        <span>
+            Feito para testar seu QI 🧠
+        </span>
+
+    </footer>
+
+
+
+    <!-- ==============================
+         SCRIPTS
+    =============================== -->
+
+    <script src="js/perguntas.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

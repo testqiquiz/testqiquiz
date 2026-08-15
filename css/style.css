@@ -1,0 +1,2730 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap');
+
+
+/* ==========================================
+   VARIÁVEIS
+========================================== */
+
+:root {
+
+    --roxo: #7357ff;
+    --roxo-escuro: #5037d6;
+
+    --amarelo: #ffd84d;
+    --amarelo-escuro: #e6b900;
+
+    --verde: #55d66b;
+    --verde-escuro: #36ad4b;
+
+    --vermelho: #ff6262;
+    --vermelho-escuro: #d83e3e;
+
+    --azul: #4db8ff;
+
+    --fundo: #eeeaff;
+
+    --branco: #ffffff;
+
+    --texto: #332c52;
+
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+}
+
+
+html {
+    min-height: 100%;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #ffffff 0%,
+            transparent 30%
+        ),
+        var(--fundo);
+
+    color:
+        var(--texto);
+
+    overflow-x: hidden;
+
+}
+
+
+/* ==========================================
+   FORMAS DE FUNDO
+========================================== */
+
+.bg-shape {
+
+    position: fixed;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    opacity: .35;
+
+    filter: blur(2px);
+
+}
+
+
+.shape-1 {
+
+    width: 180px;
+    height: 180px;
+
+    background: #d7ceff;
+
+    top: 100px;
+    left: -70px;
+
+    animation:
+        flutuar
+        8s
+        ease-in-out
+        infinite;
+
+}
+
+
+.shape-2 {
+
+    width: 220px;
+    height: 220px;
+
+    background: #fff0a8;
+
+    right: -90px;
+    top: 45%;
+
+    animation:
+        flutuar
+        10s
+        ease-in-out
+        infinite
+        reverse;
+
+}
+
+
+.shape-3 {
+
+    width: 120px;
+    height: 120px;
+
+    background: #c8f4ff;
+
+    left: 30%;
+    bottom: 5%;
+
+    animation:
+        flutuar
+        7s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-25px)
+            rotate(10deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   TOPO
+========================================== */
+
+.topbar {
+
+    width: 100%;
+
+    min-height: 75px;
+
+    padding:
+        12px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            #856fff
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-shadow:
+        0 5px 0
+        rgba(0,0,0,.12);
+
+    position: relative;
+
+    z-index: 10;
+
+}
+
+
+.logo {
+
+    color: white;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    letter-spacing: -.5px;
+
+}
+
+
+.logo span {
+
+    color:
+        var(--amarelo);
+
+}
+
+
+.stats {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+.stat {
+
+    background:
+        rgba(255,255,255,.95);
+
+    padding:
+        7px 15px;
+
+    border-radius: 20px;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 4px 0
+        rgba(0,0,0,.12);
+
+    transition:
+        transform .2s ease;
+
+}
+
+
+.stat:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.04);
+
+}
+
+
+/* ==========================================
+   ANIMAÇÃO DAS VIDAS
+========================================== */
+
+#contador-vidas.vida-animada {
+
+    animation:
+        vidaContador
+        .5s
+        ease;
+
+}
+
+
+@keyframes vidaContador {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    25% {
+
+        transform:
+            scale(1.3)
+            rotate(-6deg);
+
+    }
+
+    50% {
+
+        transform:
+            scale(.9)
+            rotate(6deg);
+
+    }
+
+    75% {
+
+        transform:
+            scale(1.15)
+            rotate(-3deg);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1)
+            rotate(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   ANIMAÇÃO DAS MOEDAS
+========================================== */
+
+#contador-moedas.moeda-animada {
+
+    animation:
+        moedaContador
+        .45s
+        ease;
+
+}
+
+
+@keyframes moedaContador {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    35% {
+
+        transform:
+            scale(1.25)
+            rotate(-4deg);
+
+    }
+
+    65% {
+
+        transform:
+            scale(.95)
+            rotate(4deg);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1)
+            rotate(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+main {
+
+    min-height:
+        calc(100vh - 130px);
+
+    padding:
+        35px 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+/* ==========================================
+   TELAS
+========================================== */
+
+.screen {
+
+    width: 100%;
+
+    max-width: 680px;
+
+    animation:
+        telaEntrar
+        .4s
+        ease;
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+@keyframes telaEntrar {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px)
+            scale(.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.menu-card,
+.quiz-card,
+.shop-card {
+
+    background:
+        rgba(255,255,255,.97);
+
+    border-radius: 32px;
+
+    padding: 38px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 0
+        rgba(0,0,0,.10),
+
+        0 20px 50px
+        rgba(80,55,214,.10);
+
+    border:
+        1px solid
+        rgba(115,87,255,.08);
+
+}
+
+
+/* ==========================================
+   CÉREBRO DO MENU
+========================================== */
+
+.personagem-container {
+
+    height: 175px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.cerebro-personagem {
+
+    position: relative;
+
+    width: 150px;
+
+    height: 145px;
+
+    animation:
+        cerebroBalançar
+        5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes cerebroBalançar {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(-6px)
+            rotate(-2deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateX(6px)
+            rotate(2deg);
+
+    }
+
+}
+
+
+.cerebro-corpo {
+
+    position: absolute;
+
+    width: 125px;
+
+    height: 105px;
+
+    left: 12px;
+
+    top: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff91c8,
+            #e95b9d
+        );
+
+    border-radius:
+        55% 45% 48% 52%;
+
+    border:
+        4px solid
+        #c94382;
+
+    box-shadow:
+        0 8px 0
+        #c94382,
+
+        inset
+        0 -7px 0
+        rgba(0,0,0,.08);
+
+}
+
+
+.cerebro-detalhe {
+
+    position: absolute;
+
+    border:
+        4px solid
+        #c94382;
+
+    border-bottom: none;
+
+    border-radius:
+        50% 50% 0 0;
+
+    opacity: .9;
+
+}
+
+
+.detalhe-1 {
+
+    width: 30px;
+    height: 35px;
+
+    left: 15px;
+    top: 5px;
+
+}
+
+
+.detalhe-2 {
+
+    width: 35px;
+    height: 42px;
+
+    left: 47px;
+    top: -4px;
+
+}
+
+
+.detalhe-3 {
+
+    width: 28px;
+    height: 35px;
+
+    right: 13px;
+    top: 5px;
+
+}
+
+
+.cerebro-olho {
+
+    position: absolute;
+
+    width: 17px;
+    height: 24px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    top: 48px;
+
+}
+
+
+.cerebro-olho::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 7px;
+    height: 10px;
+
+    background:
+        #332c52;
+
+    border-radius: 50%;
+
+    left: 5px;
+    top: 7px;
+
+}
+
+
+.olho-esquerdo {
+
+    left: 32px;
+
+}
+
+
+.olho-direito {
+
+    right: 32px;
+
+}
+
+
+.cerebro-sorriso {
+
+    position: absolute;
+
+    left: 48px;
+
+    top: 68px;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    color:
+        #332c52;
+
+    transform:
+        scaleX(1.3);
+
+}
+
+
+.cerebro-antena {
+
+    position: absolute;
+
+    top: -15px;
+
+    left: 58px;
+
+    font-size: 25px;
+
+    z-index: 5;
+
+    animation:
+        brilhoCerebro
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes brilhoCerebro {
+
+    0%,
+    100% {
+
+        transform:
+            scale(.8)
+            rotate(-8deg);
+
+        opacity: .6;
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.15)
+            rotate(8deg);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+.cerebro-braco {
+
+    position: absolute;
+
+    font-size: 35px;
+
+    z-index: 5;
+
+}
+
+
+.cerebro-braco-esquerdo {
+
+    left: -18px;
+
+    top: 72px;
+
+    animation:
+        bracoEsquerdo
+        5s
+        ease-in-out
+        infinite;
+
+}
+
+
+.cerebro-braco-direito {
+
+    right: -18px;
+
+    top: 72px;
+
+    transform:
+        scaleX(-1);
+
+    animation:
+        bracoDireito
+        5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes bracoEsquerdo {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-15deg);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(10deg);
+
+    }
+
+}
+
+
+@keyframes bracoDireito {
+
+    0%,
+    100% {
+
+        transform:
+            scaleX(-1)
+            rotate(-15deg);
+
+    }
+
+    50% {
+
+        transform:
+            scaleX(-1)
+            rotate(10deg);
+
+    }
+
+}
+
+
+.personagem-sombra {
+
+    position: absolute;
+
+    width: 110px;
+    height: 18px;
+
+    background:
+        rgba(51,44,82,.15);
+
+    border-radius: 50%;
+
+    bottom: 4px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    animation:
+        sombraCerebro
+        5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes sombraCerebro {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(-50%)
+            scaleX(1);
+
+    }
+
+    50% {
+
+        transform:
+            translateX(-50%)
+            scaleX(.85);
+
+    }
+
+}
+
+
+/* ==========================================
+   MENU
+========================================== */
+
+.menu-card h1 {
+
+    color:
+        var(--roxo);
+
+    font-size: 54px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+
+.menu-card h1 span {
+
+    color:
+        var(--amarelo-escuro);
+
+}
+
+
+.menu-subtitle {
+
+    font-size: 20px;
+
+    margin-top: 8px;
+
+    color:
+        #625a7c;
+
+}
+
+
+.menu-info {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+    flex-wrap: wrap;
+
+}
+
+
+.menu-info div {
+
+    background:
+        #f2f0ff;
+
+    padding:
+        8px 15px;
+
+    border-radius: 15px;
+
+    font-size: 15px;
+
+}
+
+
+/* ==========================================
+   BOTÕES
+========================================== */
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    border-radius: 18px;
+
+    transition:
+        transform .15s ease,
+        filter .15s ease,
+        opacity .15s ease;
+
+}
+
+
+button:hover {
+
+    transform:
+        translateY(-3px);
+
+    filter:
+        brightness(1.03);
+
+}
+
+
+button:active {
+
+    transform:
+        translateY(3px);
+
+}
+
+
+button:disabled {
+
+    cursor: default;
+
+    opacity: .75;
+
+}
+
+
+.main-button {
+
+    width: 100%;
+
+    padding: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--amarelo),
+            #ffe579
+        );
+
+    color:
+        var(--texto);
+
+    box-shadow:
+        0 6px 0
+        var(--amarelo-escuro);
+
+    margin-top: 10px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.main-button::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -100%;
+
+    width: 70%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.55),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    animation:
+        brilhoBotao
+        3s
+        infinite;
+
+}
+
+
+@keyframes brilhoBotao {
+
+    0% {
+        left: -100%;
+    }
+
+    35%,
+    100% {
+        left: 140%;
+    }
+
+}
+
+
+.secondary-button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            #856fff
+        );
+
+    color: white;
+
+    box-shadow:
+        0 5px 0
+        var(--roxo-escuro);
+
+    margin-top: 15px;
+
+}
+
+
+/* ==========================================
+   QUIZ - PERSONAGEM
+========================================== */
+
+.personagem-quiz {
+
+    height: 145px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+}
+
+
+.cerebro-pensando {
+
+    position: relative;
+
+    width: 130px;
+
+    height: 125px;
+
+    animation:
+        cerebroPensando
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes cerebroPensando {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(4px)
+            rotate(-3deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-7px)
+            rotate(3deg);
+
+    }
+
+}
+
+
+.cerebro-pensando-corpo {
+
+    position: absolute;
+
+    width: 110px;
+    height: 92px;
+
+    left: 10px;
+    top: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff91c8,
+            #e95b9d
+        );
+
+    border:
+        4px solid
+        #c94382;
+
+    border-radius:
+        55% 45% 48% 52%;
+
+    box-shadow:
+        0 7px 0
+        #c94382;
+
+}
+
+
+.cerebro-pensando-detalhe {
+
+    position: absolute;
+
+    border:
+        3px solid
+        #c94382;
+
+    border-bottom: none;
+
+    border-radius:
+        50% 50% 0 0;
+
+}
+
+
+.detalhe-a {
+
+    width: 27px;
+    height: 32px;
+
+    left: 12px;
+    top: 4px;
+
+}
+
+
+.detalhe-b {
+
+    width: 31px;
+    height: 38px;
+
+    left: 40px;
+    top: -4px;
+
+}
+
+
+.detalhe-c {
+
+    width: 26px;
+    height: 32px;
+
+    right: 12px;
+    top: 4px;
+
+}
+
+
+.cerebro-pensando-olho {
+
+    position: absolute;
+
+    width: 15px;
+    height: 21px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    top: 42px;
+
+}
+
+
+.cerebro-pensando-olho::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 9px;
+
+    background:
+        #332c52;
+
+    border-radius: 50%;
+
+    left: 5px;
+    top: 6px;
+
+}
+
+
+.olho-pensando-1 {
+
+    left: 27px;
+
+}
+
+
+.olho-pensando-2 {
+
+    right: 27px;
+
+}
+
+
+.cerebro-pensando-boca {
+
+    position: absolute;
+
+    left: 47px;
+
+    top: 62px;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    color:
+        #332c52;
+
+}
+
+
+.mao-pensando {
+
+    position: absolute;
+
+    right: -20px;
+
+    bottom: 8px;
+
+    font-size: 38px;
+
+    z-index: 5;
+
+    animation:
+        maoPensando
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes maoPensando {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-8deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-4px)
+            rotate(4deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   PENSAMENTOS
+========================================== */
+
+.pensamento {
+
+    position: absolute;
+
+    color:
+        var(--roxo);
+
+    font-weight: 800;
+
+    opacity: 0;
+
+}
+
+
+.pensamento-1 {
+
+    font-size: 18px;
+
+    right: 38%;
+
+    top: 5px;
+
+    animation:
+        pensamento1
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+.pensamento-2 {
+
+    font-size: 25px;
+
+    right: 34%;
+
+    top: -8px;
+
+    animation:
+        pensamento2
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+.pensamento-3 {
+
+    font-size: 32px;
+
+    right: 25%;
+
+    top: -35px;
+
+    animation:
+        pensamento3
+        4s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes pensamento1 {
+
+    0%,
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px)
+            scale(.6);
+
+    }
+
+    25% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+    70% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+@keyframes pensamento2 {
+
+    0%,
+    15% {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px)
+            scale(.6);
+
+    }
+
+    35% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+    75% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+@keyframes pensamento3 {
+
+    0%,
+    30% {
+
+        opacity: 0;
+
+        transform:
+            translateY(10px)
+            scale(.6);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1.1);
+
+    }
+
+    85% {
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   INFORMAÇÕES DO QUIZ
+========================================== */
+
+.quiz-info {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    margin-bottom: 14px;
+
+    gap: 10px;
+
+}
+
+
+.fase-badge,
+.pergunta-badge {
+
+    background:
+        #f2f0ff;
+
+    color:
+        var(--roxo);
+
+    padding:
+        7px 12px;
+
+    border-radius:
+        14px;
+
+    font-weight:
+        800;
+
+}
+
+
+/* ==========================================
+   ÍCONE DA PERGUNTA
+========================================== */
+
+.pergunta-icon {
+
+    font-size: 45px;
+
+    animation:
+        perguntaFlutuar
+        2.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes perguntaFlutuar {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-7px);
+
+    }
+
+}
+
+
+.quiz-card h2 {
+
+    font-size: 29px;
+
+    margin:
+        10px 0 25px;
+
+    line-height:
+        1.25;
+
+}
+
+
+/* ==========================================
+   RESPOSTAS
+========================================== */
+
+.answers {
+
+    display: grid;
+
+    gap: 14px;
+
+}
+
+
+.answer-button {
+
+    width: 100%;
+
+    padding:
+        16px;
+
+    background:
+        #f2f0ff;
+
+    color:
+        var(--texto);
+
+    box-shadow:
+        0 5px 0
+        #d8d4ef;
+
+    transition:
+        transform .15s ease,
+        background .2s ease;
+
+}
+
+
+.answer-button:hover {
+
+    background:
+        #e4dfff;
+
+    transform:
+        translateX(4px);
+
+}
+
+
+.answer-button.correct {
+
+    background:
+        var(--verde);
+
+    color:
+        white;
+
+    box-shadow:
+        0 5px 0
+        var(--verde-escuro);
+
+    animation:
+        respostaCorreta
+        .45s
+        ease;
+
+}
+
+
+.answer-button.wrong {
+
+    background:
+        var(--vermelho);
+
+    color:
+        white;
+
+    box-shadow:
+        0 5px 0
+        var(--vermelho-escuro);
+
+    animation:
+        respostaErrada
+        .45s
+        ease;
+
+}
+
+
+@keyframes respostaCorreta {
+
+    0% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.04);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes respostaErrada {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(0);
+
+    }
+
+    25% {
+
+        transform:
+            translateX(-7px);
+
+    }
+
+    75% {
+
+        transform:
+            translateX(7px);
+
+    }
+
+}
+
+
+/* ==========================================
+   TIMER
+========================================== */
+
+.timer-area {
+
+    width: 100%;
+
+    margin-bottom:
+        22px;
+
+}
+
+
+.timer-text {
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap: 5px;
+
+    font-size:
+        22px;
+
+    font-weight:
+        800;
+
+    color:
+        var(--roxo);
+
+    margin-bottom:
+        7px;
+
+}
+
+
+.timer-text.tempo-perigo {
+
+    color:
+        var(--vermelho);
+
+    animation:
+        tempoPulso
+        .6s
+        ease-in-out
+        infinite;
+
+}
+
+
+.timer-container {
+
+    width: 100%;
+
+    height: 12px;
+
+    background:
+        #e8e4f8;
+
+    border-radius:
+        20px;
+
+    overflow:
+        hidden;
+
+}
+
+
+.timer-bar {
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--verde),
+            #75df85
+        );
+
+    border-radius:
+        20px;
+
+    transition:
+        width 1s linear,
+        background .3s ease;
+
+}
+
+
+.timer-bar.tempo-medio {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--amarelo),
+            #ffe477
+        );
+
+}
+
+
+.timer-bar.tempo-perigo {
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--vermelho),
+            #ff8585
+        );
+
+    animation:
+        barraPerigo
+        .6s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes tempoPulso {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.08);
+
+    }
+
+}
+
+
+@keyframes barraPerigo {
+
+    0%,
+    100% {
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        opacity: .65;
+
+    }
+
+}
+
+
+/* ==========================================
+   POPUP +1 💸
+========================================== */
+
+.moeda-popup {
+
+    position: fixed;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    color:
+        #f5ae00;
+
+    text-shadow:
+        2px 3px 0 white;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    z-index: 99998;
+
+}
+
+
+.moeda-popup.mostrar {
+
+    animation:
+        moedaSubir
+        1s
+        cubic-bezier(.2,.8,.3,1)
+        forwards;
+
+}
+
+
+@keyframes moedaSubir {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, 20px)
+            scale(.5);
+
+    }
+
+    20% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -25px)
+            scale(1.25);
+
+    }
+
+    45% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50px)
+            scale(1);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -145px)
+            scale(.9);
+
+    }
+
+}
+
+
+/* ==========================================
+   POPUP -1 ❤️
+========================================== */
+
+.vida-popup {
+
+    position: fixed;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: max-content;
+
+    padding:
+        5px 12px;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    color:
+        #ff4d5d;
+
+    text-shadow:
+        2px 3px 0 white,
+        0 0 10px rgba(255,98,98,.25);
+
+    pointer-events: none;
+
+    user-select: none;
+
+    opacity: 0;
+
+    z-index: 999999;
+
+}
+
+
+.vida-popup.mostrar {
+
+    animation:
+        vidaPerdida
+        1.15s
+        cubic-bezier(.2,.8,.3,1)
+        forwards;
+
+}
+
+
+@keyframes vidaPerdida {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, 30px)
+            scale(.45);
+
+    }
+
+    12% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -10px)
+            scale(1.35);
+
+    }
+
+    30% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -35px)
+            scale(1);
+
+    }
+
+    55% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -70px)
+            scale(1.05);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -165px)
+            scale(.9);
+
+    }
+
+}
+
+
+/* ==========================================
+   LOJA
+========================================== */
+
+.shop-icon {
+
+    font-size: 70px;
+
+    animation:
+        lojaFlutuar
+        2.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes lojaFlutuar {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-3deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(3deg);
+
+    }
+
+}
+
+
+.shop-card h2 {
+
+    font-size:
+        38px;
+
+    color:
+        var(--roxo);
+
+}
+
+
+.shop-card > p {
+
+    font-size:
+        18px;
+
+    margin:
+        8px 0 20px;
+
+}
+
+
+.shop-item {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        15px;
+
+    padding:
+        20px;
+
+    margin:
+        25px 0;
+
+    background:
+        #f2f0ff;
+
+    border-radius:
+        22px;
+
+    text-align:
+        left;
+
+}
+
+
+.shop-item-icon {
+
+    font-size:
+        45px;
+
+}
+
+
+.shop-item-info {
+
+    flex:
+        1;
+
+}
+
+
+.shop-item-info strong {
+
+    display:
+        block;
+
+    font-size:
+        21px;
+
+}
+
+
+.shop-item-info span {
+
+    color:
+        #756e8e;
+
+}
+
+
+.buy-button {
+
+    padding:
+        12px 18px;
+
+    background:
+        var(--amarelo);
+
+    box-shadow:
+        0 4px 0
+        var(--amarelo-escuro);
+
+    white-space:
+        nowrap;
+
+}
+
+
+/* ==========================================
+   FASE COMPLETA
+========================================== */
+
+.celebration {
+
+    font-size:
+        80px;
+
+    animation:
+        celebrar
+        1.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes celebrar {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-5deg)
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(5deg)
+            scale(1.1);
+
+    }
+
+}
+
+
+.menu-card h2 {
+
+    font-size:
+        36px;
+
+    color:
+        var(--roxo);
+
+}
+
+
+.reward-text {
+
+    color:
+        #77708c;
+
+}
+
+
+/* ==========================================
+   GAME OVER
+========================================== */
+
+.gameover-icon {
+
+    font-size:
+        80px;
+
+    animation:
+        gameOverAnim
+        1.5s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes gameOverAnim {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(5deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   VITÓRIA
+========================================== */
+
+.victory-icon {
+
+    font-size:
+        90px;
+
+    animation:
+        trofeu
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes trofeu {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-4deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px)
+            rotate(4deg);
+
+    }
+
+}
+
+
+.victory-text {
+
+    color:
+        #77708c;
+
+}
+
+
+/* ==========================================
+   NOTIFICAÇÃO
+========================================== */
+
+.notificacao {
+
+    position:
+        fixed;
+
+    left:
+        50%;
+
+    bottom:
+        30px;
+
+    transform:
+        translate(-50%, 100px);
+
+    background:
+        var(--texto);
+
+    color:
+        white;
+
+    padding:
+        13px 22px;
+
+    border-radius:
+        15px;
+
+    font-weight:
+        700;
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    z-index:
+        1000000;
+
+}
+
+
+.notificacao.mostrar {
+
+    animation:
+        notificacaoAnim
+        2.5s
+        ease
+        forwards;
+
+}
+
+
+@keyframes notificacaoAnim {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, 100px);
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+
+    }
+
+    80% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, 100px);
+
+    }
+
+}
+
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+footer {
+
+    text-align:
+        center;
+
+    padding:
+        15px;
+
+    font-size:
+        14px;
+
+    opacity:
+        .65;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        10px;
+
+}
+
+
+/* ==========================================
+   RESPONSIVO
+========================================== */
+
+@media (max-width: 600px) {
+
+    .topbar {
+
+        padding:
+            10px 14px;
+
+    }
+
+
+    .logo {
+
+        font-size:
+            28px;
+
+    }
+
+
+    .stats {
+
+        gap:
+            7px;
+
+    }
+
+
+    .stat {
+
+        font-size:
+            15px;
+
+        padding:
+            6px 10px;
+
+    }
+
+
+    main {
+
+        padding:
+            20px 12px;
+
+    }
+
+
+    .menu-card,
+    .quiz-card,
+    .shop-card {
+
+        padding:
+            25px 17px;
+
+        border-radius:
+            25px;
+
+    }
+
+
+    .menu-card h1 {
+
+        font-size:
+            44px;
+
+    }
+
+
+    .personagem-container {
+
+        height:
+            160px;
+
+    }
+
+
+    .quiz-card h2 {
+
+        font-size:
+            23px;
+
+    }
+
+
+    .answer-button {
+
+        font-size:
+            16px;
+
+        padding:
+            14px 10px;
+
+    }
+
+
+    .shop-item {
+
+        flex-direction:
+            column;
+
+        text-align:
+            center;
+
+    }
+
+
+    .shop-item-info {
+
+        flex:
+            none;
+
+    }
+
+
+    .buy-button {
+
+        width:
+            100%;
+
+    }
+
+
+    footer {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .timer-text {
+
+        font-size:
+            20px;
+
+    }
+
+
+    .timer-container {
+
+        height:
+            10px;
+
+    }
+
+
+    .personagem-quiz {
+
+        height:
+            125px;
+
+    }
+
+
+    .cerebro-pensando {
+
+        transform:
+            scale(.85);
+
+    }
+
+
+    .vida-popup {
+
+        font-size:
+            36px;
+
+    }
+
+
+    .moeda-popup {
+
+        font-size:
+            34px;
+
+    }
+
+}/* ==========================================
+   MARCA D'ÁGUA
+========================================== */
+
+.marca-agua {
+    position: fixed;
+    right: 15px;
+    bottom: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #332c52;
+
+    opacity: 0.35;
+
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 999999;
+
+    white-space: nowrap;
+}
